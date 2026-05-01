@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MD Abdullah Al Arif – Entrepreneur & Founder of DmandFly Footwear. Building a trusted footwear brand in Bangladesh with quality and affordability.">
+<meta name="keywords" content="MD Abdullah Al Arif, DmandFly Footwear, Bangladesh entrepreneur, leather shoes Bangladesh">
+<meta property="og:title" content="MD Abdullah Al Arif | Entrepreneur & Founder of DmandFly Footwear">
+<meta property="og:description" content="Building a trusted footwear brand in Bangladesh with quality and affordability.">
+<title>MD Abdullah Al Arif | DmandFly Footwear</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+/* ============================================
+   CSS VARIABLES & RESET
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: #8B6914;
+  --black: #080808; 
+  --dark: #0F0F0F;
+  --dark-2: #141414;
+  --dark-3: #1A1A1A;
+  --gray: #2A2A2A;
+  --gray-light: #3A3A3A;
+  --text: #E8E8E0;
+  --text-muted: #888880;
+  --text-dim: #555550;
+  --white: #FAFAF8;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(201,168,76,0.18);
+  --glow: 0 0 40px rgba(201,168,76,0.25);
+  --glow-sm: 0 0 20px rgba(201,168,76,0.15);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ============================================
+   CUSTOM CURSOR
+============================================ */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: screen;
+}
+#cursor-ring {
+  position: fixed;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.5);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease, width 0.4s, height 0.4s, border-color 0.3s;
+}
+body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 20px; height: 20px; }
+body:has(a:hover) #cursor-ring, body:has(button:hover) #cursor-ring {
+  width: 60px; height: 60px;
+  border-color: rgba(201,168,76,0.8);
+}
+
+/* ============================================
+   SCROLL PROGRESS
+============================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-light));
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(201,168,76,0.6);
+}
+
+/* ============================================
+   NAVBAR
+============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 20px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 14px 48px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  padding: 10px 24px;
+  border: 1px solid var(--gold);
+  color: var(--gold) !important;
+  border-radius: 4px;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.14em !important;
+  transition: var(--transition) !important;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black) !important; }
+.nav-cta::after { display: none !important; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { display: block; width: 26px; height: 1.5px; background: var(--gold); transition: var(--transition); }
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 850;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.mobile-menu a:hover { color: var(--gold); }
+
+/* ============================================
+   HERO SECTION
+============================================ */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(201,168,76,0.04) 0%, transparent 60%),
+              linear-gradient(180deg, rgba(8,8,8,0.3) 0%, rgba(8,8,8,0.6) 60%, var(--black) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 24px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 8px 20px;
+  border-radius: 40px;
+  margin-bottom: 32px;
+  background: rgba(201,168,76,0.06);
+  opacity: 0;
+}
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(40px);
+  margin-bottom: 20px;
+}
+.hero-name span { color: var(--gold); }
+.hero-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  opacity: 0;
+}
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text);
+  opacity: 0.85;
+  margin-bottom: 48px;
+  opacity: 0;
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--black);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: var(--transition);
+  opacity: 0;
+  box-shadow: 0 0 40px rgba(201,168,76,0.3);
+}
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 50px rgba(201,168,76,0.5);
+}
+.hero-cta svg { width: 18px; transition: transform 0.3s ease; }
+.hero-cta:hover svg { transform: translateY(4px); }
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+}
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(0.8); }
+}
+
+/* ============================================
+   SECTION COMMON
+============================================ */
+section { padding: 120px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 32px; height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  line-height: 1.8;
+}
+.gold-line {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 24px 0;
+}
+
+/* ============================================
+   ABOUT / STORY TIMELINE
+============================================ */
+#about { background: var(--dark); }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-portrait {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--dark-3) 0%, var(--gray) 100%);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portrait-placeholder {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  font-weight: 300;
+  color: rgba(201,168,76,0.15);
+  text-align: center;
+  line-height: 1;
+}
+.about-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--dark) 100%);
+}
+.portrait-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--black);
+  box-shadow: var(--glow);
+}
+.portrait-badge .badge-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--black);
+  line-height: 1;
+}
+.portrait-badge .badge-txt {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.7);
+  text-align: center;
+}
+
+/* Timeline */
+.timeline { padding-left: 32px; border-left: 1px solid var(--gray-light); }
+.timeline-item {
+  position: relative;
+  padding-bottom: 48px;
+  padding-left: 32px;
+  opacity: 0;
+  transform: translateX(30px);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-dot {
+  position: absolute;
+  left: -41px;
+  top: 6px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--black);
+  border: 2px solid var(--gold-dim);
+  transition: var(--transition);
+}
+.timeline-item.active .timeline-dot {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(201,168,76,0.5);
+}
+.timeline-phase {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.timeline-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.timeline-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ============================================
+   ACHIEVEMENTS
+============================================ */
+#achievements {
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+#achievements::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+  background: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.stat-card {
+  background: var(--dark);
+  padding: 60px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stat-card:hover { background: var(--dark-2); }
+.stat-card:hover::before { opacity: 1; }
+.stat-icon {
+  width: 52px; height: 52px;
+  margin: 0 auto 24px;
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  transition: var(--transition);
+}
+.stat-card:hover .stat-icon {
+  background: rgba(201,168,76,0.15);
+  box-shadow: var(--glow-sm);
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.stat-growth {
+  margin-top: 16px;
+  font-size: 0.75rem;
+  color: #4CAF50;
+  font-weight: 500;
+}
+
+/* Progress bars */
+.progress-section { margin-top: 80px; }
+.progress-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 40px;
+  text-align: center;
+}
+.progress-item { margin-bottom: 28px; }
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-name { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+.progress-val { font-size: 0.85rem; color: var(--gold); font-weight: 600; }
+.progress-bar {
+  height: 4px;
+  background: var(--gray);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+  width: 0%;
+  transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(201,168,76,0.4);
+}
+
+/* ============================================
+   COMPANY SECTION
+============================================ */
+#company { background: var(--dark); }
+.company-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 80px;
+}
+.company-badge-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.company-badge {
+  padding: 8px 18px;
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 40px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+.company-visual {
+  position: relative;
+  height: 360px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--dark-3), var(--gray));
+  border: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.company-logo-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-align: center;
+  line-height: 1.1;
+  opacity: 0.4;
+}
+.company-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+}
+
+/* Feature cards */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.feature-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(30px);
+}
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: rgba(255,255,255,0.06);
+  box-shadow: var(--glow);
+  border-color: rgba(201,168,76,0.35);
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-icon {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  display: block;
+}
+.feature-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.feature-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.feature-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  transition: gap 0.3s;
+}
+.feature-link:hover { gap: 10px; }
+
+/* ============================================
+   PRODUCTS SECTION
+============================================ */
+#products { background: var(--black); }
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.product-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: var(--dark-2);
+  cursor: pointer;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(20px);
+}
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), var(--glow-sm);
+  border-color: rgba(201,168,76,0.4);
+}
+.product-img {
+  height: 220px;
+  background: linear-gradient(135deg, var(--dark-3), var(--gray));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  overflow: hidden;
+  position: relative;
+  transition: var(--transition);
+}
+.product-card:hover .product-img { transform: scale(1.05); }
+.product-tag {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+.product-info { padding: 20px; }
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.product-type { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 12px; }
+.product-price { font-size: 1rem; font-weight: 600; color: var(--gold); }
+
+/* ============================================
+   VISION & MISSION
+============================================ */
+#vision { background: var(--dark); }
+.vm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 60px;
+}
+.vm-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(30px);
+}
+.vm-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: var(--glow);
+}
+.vm-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+}
+.vm-icon { font-size: 2.8rem; margin-bottom: 24px; display: block; }
+.vm-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+.vm-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.vm-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.9; }
+
+/* ============================================
+   GALLERY
+============================================ */
+#gallery { background: var(--black); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 220px;
+  gap: 12px;
+  margin-top: 60px;
+}
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  background: var(--dark-2);
+  border: 1px solid var(--glass-border);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  opacity: 0;
+}
+.gallery-item.wide { grid-column: span 2; }
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item:hover { transform: scale(0.98); box-shadow: var(--glow); border-color: rgba(201,168,76,0.4); }
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8) 100%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-caption { font-size: 0.8rem; font-weight: 500; color: var(--white); }
+
+/* Lightbox */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+#lightbox.open { display: flex; }
+.lightbox-close {
+  position: absolute;
+  top: 30px; right: 40px;
+  font-size: 2rem;
+  color: var(--gold);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: var(--transition);
+}
+.lightbox-close:hover { transform: rotate(90deg); }
+.lightbox-content {
+  max-width: 80vw;
+  max-height: 80vh;
+  text-align: center;
+  font-size: 8rem;
+}
+
+/* ============================================
+   TESTIMONIALS
+============================================ */
+#testimonials { background: var(--dark); }
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  margin-top: 60px;
+  overflow: hidden;
+}
+.testimonials-wrapper {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+}
+.testimonial-card {
+  min-width: calc(33.333% - 16px);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.testimonial-card:hover { border-color: rgba(201,168,76,0.35); }
+.stars { color: var(--gold); font-size: 1rem; margin-bottom: 20px; letter-spacing: 2px; }
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--black);
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.author-name { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+.author-loc { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+.slider-controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 40px;
+}
+.slider-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-light);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ============================================
+   CONTACT SECTION
+============================================ */
+#contact { background: var(--black); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  margin-top: 60px;
+}
+.contact-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+.contact-info p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 40px; }
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  padding: 16px 20px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass);
+  transition: var(--transition);
+}
+.contact-link:hover { border-color: rgba(201,168,76,0.4); color: var(--gold); background: rgba(201,168,76,0.05); }
+.contact-link-icon {
+  width: 40px; height: 40px;
+  border-radius: 8px;
+  background: rgba(201,168,76,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Form */
+.contact-form { display: flex; flex-direction: column; gap: 20px; }
+.form-group { position: relative; }
+.form-group input, .form-group textarea {
+  width: 100%;
+  padding: 18px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition);
+  resize: none;
+}
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--text-dim); }
+.form-group input:focus, .form-group textarea:focus {
+  border-color: rgba(201,168,76,0.5);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.08);
+}
+.form-group textarea { min-height: 140px; }
+.submit-btn {
+  padding: 18px 40px;
+  background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+  color: var(--black);
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 0 30px rgba(201,168,76,0.2);
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(201,168,76,0.4); }
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 0 40px;
+}
+.footer-top {
+  
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--glass-border);
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.footer-logo span { font-size: 0.75rem; font-weight: 300; color: var(--text-muted); display: block; font-family: 'DM Sans', sans-serif; margin-top: 4px; letter-spacing: 0.1em; }
+.footer-nav { display: flex; gap: 32px; }
+.footer-nav a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: color 0.3s; letter-spacing: 0.08em; }
+.footer-nav a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy { font-size: 0.78rem; color: var(--text-dim); }
+.footer-social { display: flex; gap: 12px; }
+.social-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); box-shadow: var(--glow-sm); }
+
+/* ============================================
+   FLOATING WHATSAPP
+============================================ */
+.wa-float {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 800;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+  transition: var(--transition);
+  animation: waPulse 3s infinite;
+}
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37, 211, 102, 0.7); }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 30px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.1); }
+}
+
+/* Back to top */
+#back-top {
+  position: fixed;
+  bottom: 100px;
+  right: 34px;
+  z-index: 800;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--dark-2);
+  color: var(--gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(10px);
+}
+#back-top.visible { opacity: 1; transform: translateY(0); }
+#back-top:hover { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  .about-grid, .company-header, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .features-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: 1fr; }
+  .vm-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item.wide { grid-column: span 1; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  nav.scrolled { padding: 12px 24px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .container { padding: 0 24px; }
+  section { padding: 80px 0; }
+  .features-grid, .products-grid, .testimonials-wrapper > * { grid-template-columns: 1fr; min-width: 90%; }
+  .testimonial-card { min-width: 85%; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.tall { grid-row: span 1; }
+  .footer-top { flex-direction: column; gap: 32px; text-align: center; }
+  .footer-bottom { flex-direction: column; gap: 16px; }
+  .about-portrait { aspect-ratio: 1/1; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- Scroll Progress -->
+<div id="scroll-progress"></div>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/8801850016723" class="wa-float" target="_blank" title="Chat on WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Back to Top -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <div class="lightbox-content" id="lightbox-content"></div>
+</div>
+<br />
+<br />
+<br />
+<br />
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Arif</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#company">DmandFly</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMobileMenu()">Story</a>
+  <a href="#achievements" onclick="closeMobileMenu()">Achievements</a>
+  <a href="#company" onclick="closeMobileMenu()">DmandFly</a>
+  <a href="#products" onclick="closeMobileMenu()">Products</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Reviews</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag" id="hero-tag">🇧🇩 Bangladeshi Entrepreneur</div>
+    <h1 class="hero-name" id="hero-name">MD <span>Abdullah</span><br>Al Arif</h1>
+    <p class="hero-title" id="hero-title">Entrepreneur &nbsp;|&nbsp; Founder of DmandFly Footwear</p>
+    <p class="hero-tagline" id="hero-tagline">"Building a trusted footwear brand with quality and affordability"</p>
+    <a href="#about" class="hero-cta" id="hero-cta">
+      Explore Journey
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+  </div>
+  <div class="hero-scroll" id="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT / STORY -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="about-portrait">
+          <div class="portrait-placeholder">আ</div>
+        </div>
+        <div class="portrait-badge">
+          <span class="badge-num">5+</span>
+          <span class="badge-txt">Years of<br>Business</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">My Story</div>
+        <h2 class="section-title">From Dreams<br>to Reality</h2>
+        <div class="gold-line"></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-phase">Chapter 01 · Roots</div>
+            <div class="timeline-title">Early Life & Ambition</div>
+            <p class="timeline-text">Born with an entrepreneurial spirit in Bangladesh, Abdullah grew up witnessing the hustle of local traders. From an early age, he dreamed of building something meaningful — a brand that would make quality footwear accessible to every Bangladeshi family.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-phase">Chapter 02 · Challenge</div>
+            <div class="timeline-title">The Struggle Phase</div>
+            <p class="timeline-text">Like every entrepreneur, the journey began with obstacles. Limited capital, market uncertainty, and competition from established brands tested his resolve. But every setback became a lesson, every failure a stepping stone toward building resilience.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-phase">Chapter 03 · Growth</div>
+            <div class="timeline-title">Finding the Market</div>
+            <p class="timeline-text">With a clear vision of quality leather footwear at affordable prices, DmandFly Footwear began gaining traction. Customer trust grew, orders multiplied, and the brand started carving its identity in Bangladesh's competitive footwear market.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-phase">Chapter 04 · Success</div>
+            <div class="timeline-title">Building a Legacy</div>
+            <p class="timeline-text">Today, DmandFly Footwear generates 80 Lakh to 1 Crore BDT annually, serving thousands of satisfied customers across Bangladesh. The journey continues — with a mission to become the most trusted footwear brand in the nation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="container">
+    <div class="section-label">Numbers That Matter</div>
+    <h2 class="section-title">Achievements &<br>Milestones</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num" data-target="35" data-suffix=" L+">0</div>
+        <div class="stat-label">Monthly Revenue (BDT)</div>
+        <div class="stat-growth">↑ Growing towards 1 Crore</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num" data-target="4+" data-suffix=" Corer+">0</div>
+        <div class="stat-label">Annual Revenue (BDT)</div>
+        <div class="stat-growth">↑ Growing towards 1 Crore</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-num" data-target="44500+" data-suffix="+">0</div>
+        <div class="stat-label">Happy Customers Served</div>
+        <div class="stat-growth">↑ +40% year over year</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-num" data-target="45000+" data-suffix="+">0</div>
+        <div class="stat-label">Orders Delivered</div>
+        <div class="stat-growth">↑ Across Bangladesh</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🧑‍💻</div>
+        <div class="stat-num" data-target="30+" data-suffix="+">0</div>
+        <div class="stat-label">Employee</div>
+        <div class="stat-growth">↑ Across Bangladesh</div>
+      </div>
+        <div class="stat-card">
+        <div class="stat-icon">🏪</div>
+        <div class="stat-num" data-target="2+" data-suffix="+">0</div>
+        <div class="stat-label">Showroom</div>
+        <div class="stat-growth">↑ Across Bangladesh</div>
+      </div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-title">Business Growth Metrics</div>
+      <div class="progress-item">
+        <div class="progress-info">
+          <span class="progress-name">Customer Satisfaction Rate</span>
+          <span class="progress-val">96%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="96"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-info">
+          <span class="progress-name">Product Quality Rating</span>
+          <span class="progress-val">94%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="94"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-info">
+          <span class="progress-name">Repeat Customer Rate</span>
+          <span class="progress-val">60%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="78"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-info">
+          <span class="progress-name">Annual Revenue Growth</span>
+          <span class="progress-val">65%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="65"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section id="company">
+  <div class="container">
+    <div class="company-header">
+      <div>
+        <div class="section-label">The Brand</div>
+        <h2 class="section-title">DmandFly<br>Footwear</h2>
+        <div class="gold-line"></div>
+        <p class="section-sub">A premium footwear brand committed to delivering 100% genuine leather shoes that combine craftsmanship, durability, and affordability! made for the modern Bangladeshi.</p>
+        <div class="company-badge-row">
+          <span class="company-badge">100% Leather</span>
+          <span class="company-badge">Affordable Pricing</span>
+          <span class="company-badge">Trusted Brand</span>
+          <span class="company-badge">Made in Bangladesh</span>
+        </div>
+      </div>
+      <div class="company-visual">
+        <div class="company-logo-big">Dmand<br>Fly</div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🔨</span>
+        <div class="feature-title">Premium Craftsmanship</div>
+        <p class="feature-text">Every pair is crafted with meticulous attention to detail using 100% genuine leather, ensuring superior quality that lasts for years of comfortable wear.</p>
+        <a href="#contact" class="feature-link">Learn More →</a>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💎</span>
+        <div class="feature-title">Affordable Luxury</div>
+        <p class="feature-text">We believe premium footwear should be accessible to all. DmandFly bridges the gap between high quality and wallet-friendly pricing for every Bangladeshi.</p>
+        <a href="#contact" class="feature-link">Learn More →</a>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤝</span>
+        <div class="feature-title">Customer Trust First</div>
+        <p class="feature-text">Built on transparency, honest pricing, and genuine materials. Our growing base of repeat customers speaks volumes about the trust DmandFly has earned.</p>
+        <a href="#contact" class="feature-link">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <div class="section-label">The Collection</div>
+    <h2 class="section-title">Featured<br>Products</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-img">👞 <span class="product-tag">Bestseller</span></div>
+        <div class="product-info">
+          <div class="product-name">Executive Oxford</div>
+          <div class="product-type">Full Grain Leather · Men's</div>
+          <div class="product-price">৳ 3,200</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">👟 <span class="product-tag">New</span></div>
+        <div class="product-info">
+          <div class="product-name">Urban Derby</div>
+          <div class="product-type">Genuine Leather · Men's</div>
+          <div class="product-price">৳ 2,800</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🥿</div>
+        <div class="product-info">
+          <div class="product-name">Comfort Loafer</div>
+          <div class="product-type">Soft Leather · Unisex</div>
+          <div class="product-price">৳ 2,400</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">👠 <span class="product-tag">Premium</span></div>
+        <div class="product-info">
+          <div class="product-name">Elegance Heel</div>
+          <div class="product-type">Leather Lining · Women's</div>
+          <div class="product-price">৳ 3,500</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section id="vision">
+  <div class="container">
+    <div class="section-label">Direction</div>
+    <h2 class="section-title">Vision &<br>Mission</h2>
+    <div class="vm-grid">
+      <div class="vm-card">
+        <span class="vm-icon">🔭</span>
+        <div class="vm-label">Our Vision</div>
+        <div class="vm-title">To Lead Bangladesh's Footwear Industry</div>
+        <p class="vm-text">To become the most recognized and trusted footwear brand in Bangladesh — a name synonymous with quality, comfort, and integrity. We envision a future where DmandFly shoes are worn by millions, reflecting pride in Bangladeshi craftsmanship.</p>
+      </div>
+      <div class="vm-card">
+        <span class="vm-icon">🎯</span>
+        <div class="vm-label">Our Mission</div>
+        <div class="vm-title">Premium Quality at Every Price Point</div>
+        <p class="vm-text">To deliver premium, 100% leather footwear at prices that every Bangladeshi can afford — without ever compromising on quality. We are committed to honest business, exceptional customer service, and creating lasting value for every customer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-label">Gallery</div>
+    <h2 class="section-title">Brand &<br>Moments</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item wide" onclick="openLightbox('👞')">
+        <div style="font-size:5rem">👞</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Signature Collection</span></div>
+      </div>
+      <div class="gallery-item tall" onclick="openLightbox('🏪')">
+        <div style="font-size:5rem">🏪</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Our Showroom</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('🔨')">
+        <div style="font-size:3rem">🔨</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Craftsmanship</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('👟')">
+        <div style="font-size:3rem">👟</div>
+        <div class="gallery-overlay"><span class="gallery-caption">New Arrivals</span></div>
+      </div>
+      <div class="gallery-item wide" onclick="openLightbox('🌟')">
+        <div style="font-size:5rem">🌟</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Team DmandFly</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label">Reviews</div>
+    <h2 class="section-title">What Customers<br>Say</h2>
+    <div class="testimonials-track">
+      <div class="testimonials-wrapper" id="testimonials-wrapper">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I bought a pair of Executive Oxfords from DmandFly and I'm amazed at the quality. Real leather, excellent stitching, and the price is unbeatable. Will definitely order again!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RA</div>
+            <div><div class="author-name">Rahim Ahmed</div><div class="author-loc">Dhaka, Bangladesh</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"DmandFly is one of the most trustworthy footwear brands in Bangladesh. Fast delivery, genuine leather, and Abdullah bhai is extremely responsive. Highly recommended!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SK</div>
+            <div><div class="author-name">Sadia Khanam</div><div class="author-loc">Chittagong, Bangladesh</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"Been wearing DmandFly shoes for over a year now. The quality has never disappointed. At this price range, there's no better leather shoe brand in Bangladesh. A true gem!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MH</div>
+            <div><div class="author-name">Mahbub Hossain</div><div class="author-loc">Sylhet, Bangladesh</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★☆</div>
+          <p class="testimonial-text">"My husband's gift — a DmandFly derby shoe — made him the most stylish in the office! The packaging was premium and delivery was super fast. Love the brand!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">NB</div>
+            <div><div class="author-name">Nusrat Begum</div><div class="author-loc">Rajshahi, Bangladesh</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prev-btn">←</button>
+      <button class="slider-btn" id="next-btn">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Start a<br>Conversation</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Ready to work together or make a purchase?</h3>
+        <p>Whether you're interested in bulk orders, business partnerships, or simply want to learn more about DmandFly Footwear — we'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="https://wa.me/+8801850016723" class="contact-link" target="_blank">
+            <div class="contact-link-icon">💬</div>
+            <div><div style="font-weight:600">WhatsApp</div><div style="font-size:0.78rem;color:var(--text-muted)">Chat with us directly</div></div>
+          </a>
+          <a href="https://www.facebook.com/dmandfly.com.bd" class="contact-link" target="_blank">
+            <div class="contact-link-icon">📘</div>
+            <div><div style="font-weight:600">Facebook Page</div><div style="font-size:0.78rem;color:var(--text-muted)">DmandFly Footwear Official</div></div>
+          </a>
+          <a href="mailto:dmandfly@gmail.com" class="contact-link">
+            <div class="contact-link-icon">📧</div>
+            <div><div style="font-weight:600">Email</div><div style="font-size:0.78rem;color:var(--text-muted)">info@dmandfly.com</div></div>
+          </a>
+          <div class="contact-link" style="cursor:default">
+            <div class="contact-link-icon">📍</div>
+            <div><div style="font-weight:600">Location</div><div style="font-size:0.78rem;color:var(--text-muted)">01. Kamrangircahr, Dhaka, Bangladesh<br>02. Teri Bazar, Chottogram, Bangladesh</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form" id="contact-form">
+          <div class="form-group">
+            <input type="text" placeholder="Your Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email Address" required>
+          </div>
+          <div class="form-group">
+            <input type="tel" placeholder="Phone Number (Optional)">
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your message or inquiry..."></textarea>
+          </div>
+          <button class="submit-btn" type="button" onclick="handleSubmit()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER 
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-logo">
+        DmandFly
+        <span>MD Abdullah Al Arif · Founder & Entrepreneur</span>
+      </div>
+      <nav class="footer-nav">
+        <a href="#about">Story</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#company">Brand</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 MD Abdullah Al Arif · DmandFly Footwear. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn" title="Facebook">f</a>
+        <a href="#" class="social-btn" title="Instagram">📷</a>
+        <a href="#" class="social-btn" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+-- >
+
+
+<!-- ============================================
+   SCRIPTS
+============================================ -->
+<script>
+// ==================== CURSOR ====================
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+(function animRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ==================== THREE.JS PARTICLES ====================
+(function initParticles() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 60;
+
+  // Particles
+  const count = 2000;
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count * 3);
+  const col = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    pos[i * 3] = (Math.random() - 0.5) * 180;
+    pos[i * 3 + 1] = (Math.random() - 0.5) * 100;
+    pos[i * 3 + 2] = (Math.random() - 0.5) * 80;
+
+    const gold = Math.random() > 0.6;
+    col[i * 3] = gold ? 0.79 : 0.5;
+    col[i * 3 + 1] = gold ? 0.66 : 0.5;
+    col[i * 3 + 2] = gold ? 0.3 : 0.5;
+  }
+
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+
+  const mat = new THREE.PointsMaterial({
+    size: 0.5,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.7,
+    sizeAttenuation: true
+  });
+
+  const particles = new THREE.Points(geo, mat);
+  scene.add(particles);
+
+  // Lines connecting some particles
+  const lineGeo = new THREE.BufferGeometry();
+  const linePos = [];
+  for (let i = 0; i < 120; i++) {
+    const i1 = Math.floor(Math.random() * count);
+    const i2 = Math.floor(Math.random() * count);
+    linePos.push(pos[i1*3], pos[i1*3+1], pos[i1*3+2]);
+    linePos.push(pos[i2*3], pos[i2*3+1], pos[i2*3+2]);
+  }
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(linePos), 3));
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xc9a84c, transparent: true, opacity: 0.06 });
+  scene.add(new THREE.LineSegments(lineGeo, lineMat));
+
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const t = Date.now() * 0.0003;
+    particles.rotation.y = t * 0.08 + mouseX * 0.2;
+    particles.rotation.x = mouseY * 0.1;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+// ==================== GSAP ANIMATIONS ====================
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero animations
+window.addEventListener('load', () => {
+  const tl = gsap.timeline({ delay: 0.2 });
+  tl.to('#hero-tag', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+    .to('#hero-name', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.4')
+    .to('#hero-title', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.5')
+    .to('#hero-tagline', { opacity: 0.85, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.4')
+    .to('#hero-cta', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, '-=0.3')
+    .to('#hero-scroll', { opacity: 1, duration: 0.6 }, '-=0.2');
+});
+
+// Timeline items
+document.querySelectorAll('.timeline-item').forEach((item, i) => {
+  gsap.to(item, {
+    opacity: 1, x: 0, duration: 0.8,
+    scrollTrigger: { trigger: item, start: 'top 80%', toggleActions: 'play none none none' },
+    delay: i * 0.1
+  });
+  ScrollTrigger.create({
+    trigger: item,
+    start: 'top 60%',
+    onEnter: () => item.classList.add('active')
+  });
+});
+
+// Feature cards
+document.querySelectorAll('.feature-card').forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1, y: 0, duration: 0.7,
+    scrollTrigger: { trigger: card, start: 'top 85%' },
+    delay: i * 0.15
+  });
+});
+
+// Product cards
+document.querySelectorAll('.product-card').forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1, y: 0, duration: 0.7,
+    scrollTrigger: { trigger: card, start: 'top 85%' },
+    delay: i * 0.12
+  });
+});
+
+// VM cards
+document.querySelectorAll('.vm-card').forEach((card, i) => {
+  gsap.to(card, {
+    opacity: 1, y: 0, duration: 0.8,
+    scrollTrigger: { trigger: card, start: 'top 85%' },
+    delay: i * 0.2
+  });
+});
+
+// Gallery items
+document.querySelectorAll('.gallery-item').forEach((item, i) => {
+  gsap.to(item, {
+    opacity: 1, duration: 0.7,
+    scrollTrigger: { trigger: item, start: 'top 85%' },
+    delay: i * 0.08
+  });
+});
+
+// ==================== COUNTER ANIMATION ====================
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current).toLocaleString() + suffix;
+  }, 16);
+}
+
+document.querySelectorAll('[data-target]').forEach(el => {
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 80%',
+    once: true,
+    onEnter: () => animateCounter(el)
+  });
+});
+
+// ==================== PROGRESS BARS ====================
+document.querySelectorAll('.progress-fill').forEach(bar => {
+  ScrollTrigger.create({
+    trigger: bar,
+    start: 'top 85%',
+    once: true,
+    onEnter: () => { bar.style.width = bar.dataset.width + '%'; }
+  });
+});
+
+// ==================== SCROLL PROGRESS BAR ====================
+window.addEventListener('scroll', () => {
+  const scrollPct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scroll-progress').style.width = scrollPct + '%';
+
+  // Navbar
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+
+  // Back to top
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+});
+
+// ==================== TESTIMONIALS SLIDER ====================
+let sliderIndex = 0;
+const wrapper = document.getElementById('testimonials-wrapper');
+const cards = wrapper.querySelectorAll('.testimonial-card');
+const perView = window.innerWidth < 768 ? 1 : 3;
+const maxIndex = cards.length - perView;
+
+document.getElementById('next-btn').addEventListener('click', () => {
+  sliderIndex = sliderIndex >= maxIndex ? 0 : sliderIndex + 1;
+  const w = cards[0].offsetWidth + 24;
+  wrapper.style.transform = `translateX(-${sliderIndex * w}px)`;
+});
+document.getElementById('prev-btn').addEventListener('click', () => {
+  sliderIndex = sliderIndex <= 0 ? maxIndex : sliderIndex - 1;
+  const w = cards[0].offsetWidth + 24;
+  wrapper.style.transform = `translateX(-${sliderIndex * w}px)`;
+});
+
+// Auto slide
+setInterval(() => {
+  document.getElementById('next-btn').click();
+}, 5000);
+
+// ==================== LIGHTBOX ====================
+function openLightbox(content) {
+  document.getElementById('lightbox-content').innerHTML = `<div style="font-size:8rem">${content}</div>`;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+});
+
+// ==================== MOBILE MENU ====================
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+// ==================== CONTACT FORM ====================
+function handleSubmit() {
+  const btn = document.querySelector('.submit-btn');
+  btn.textContent = 'Sending...';
+  btn.style.opacity = '0.7';
+  setTimeout(() => {
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = 'linear-gradient(135deg, #2d8a4e, #3cb371)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message →';
+      btn.style.background = '';
+      btn.style.opacity = '';
+    }, 3000);
+  }, 1500);
+}
+
+// ==================== TILT EFFECT ON CARDS ====================
+document.querySelectorAll('.feature-card, .vm-card, .stat-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+</script>
+
+
+
+</body>
+</html>
